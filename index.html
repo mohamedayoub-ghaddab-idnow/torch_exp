@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiveSwitch Torch Control</title>
+
+    <!-- LiveSwitch SDK - Replace with your actual LiveSwitch SDK URL -->
+    <!-- Example: <script src="https://cdn.liveswitch.io/fm.liveswitch.js"></script> -->
+    <!-- Or use a local copy of the SDK -->
+    <script>
+      // Mock LiveSwitch for development/testing without the actual SDK
+      // Remove this and add the real LiveSwitch SDK script tag above
+      window.fm = window.fm || {};
+      window.fm.liveswitch = window.fm.liveswitch || {
+        LocalMedia: class {
+          constructor(audio, videoConfig) {
+            this.audio = audio;
+            this.videoConfig = videoConfig;
+            this._stream = null;
+          }
+
+          async start() {
+            // Use native getUserMedia for testing
+            try {
+              this._stream = await navigator.mediaDevices.getUserMedia({
+                video: this.videoConfig,
+                audio: this.audio,
+              });
+              return this._stream;
+            } catch (err) {
+              throw new Error(`Failed to start media: ${err.message}`);
+            }
+          }
+
+          stop() {
+            if (this._stream) {
+              this._stream.getTracks().forEach((track) => track.stop());
+              this._stream = null;
+            }
+          }
+
+          getVideoTrack() {
+            return {
+              getMediaStreamTrack: () => {
+                return this._stream ? this._stream.getVideoTracks()[0] : null;
+              },
+            };
+          }
+
+          getMediaStream() {
+            return this._stream;
+          }
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

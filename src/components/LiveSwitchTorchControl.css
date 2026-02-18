@@ -1,0 +1,147 @@
+.torch-control {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.button-group button {
+  padding: 15px 30px;
+  font-size: 1.1em;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.torch-on {
+  background-color: #ffd700;
+  color: #000;
+  border-color: #ffed4e;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.torch-on:hover {
+  background-color: #ffed4e;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+}
+
+.torch-off {
+  background-color: #4a5568;
+  color: #fff;
+  border-color: #718096;
+}
+
+.torch-off:hover {
+  background-color: #2d3748;
+  border-color: #4a5568;
+}
+
+.stop-button {
+  background-color: #e53e3e;
+  color: #fff;
+  border-color: #fc8181;
+}
+
+.stop-button:hover {
+  background-color: #c53030;
+  border-color: #e53e3e;
+}
+
+.info-message {
+  background-color: #bee3f8;
+  color: #2c5282;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #3182ce;
+}
+
+.error-message {
+  background-color: #fed7d7;
+  color: #742a2a;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #e53e3e;
+}
+
+.instructions {
+  background-color: #f7fafc;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.instructions h3 {
+  margin-top: 0;
+  color: #2d3748;
+}
+
+.instructions ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.instructions li {
+  margin: 8px 0;
+  color: #4a5568;
+}
+
+.technical-info {
+  background-color: #edf2f7;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  text-align: left;
+  border: 1px solid #cbd5e0;
+}
+
+.technical-info h3 {
+  margin-top: 0;
+  color: #2d3748;
+}
+
+.technical-info p {
+  color: #4a5568;
+  line-height: 1.6;
+  margin: 10px 0 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .instructions {
+    background-color: #2d3748;
+    border-color: #4a5568;
+  }
+
+  .instructions h3 {
+    color: #e2e8f0;
+  }
+
+  .instructions li {
+    color: #cbd5e0;
+  }
+
+  .technical-info {
+    background-color: #2d3748;
+    border-color: #4a5568;
+  }
+
+  .technical-info h3 {
+    color: #e2e8f0;
+  }
+
+  .technical-info p {
+    color: #cbd5e0;
+  }
+}
